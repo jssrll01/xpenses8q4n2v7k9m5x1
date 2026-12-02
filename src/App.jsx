@@ -3,7 +3,7 @@ import {useStore} from './store.jsx';
 import {Modal,Pop,Field,Coin,cx,useUI} from './ui.jsx';
 import {TxModal} from './forms.jsx';
 import {Home,Receipt,Target,Wallet,PiggyBank,CreditCard,Activity,CalendarDays,Calculator,Settings as Cog,Plus,Search,Bell,Eye,EyeOff,Moon,Sun,Download,Menu,ArrowDownLeft,ArrowUpRight,ArrowLeftRight} from './icons.js';
-import {hashPin,demo} from './lib.js';
+import {hashPin} from './lib.js';
 import {pwa} from './guards.js';
 import Dashboard from './pages/Dashboard.jsx';
 import Transactions from './pages/Transactions.jsx';
@@ -26,7 +26,7 @@ return <div className="lock"><Coin size={72}/><h2>xpenses</h2><p className="mute
 function Welcome(){
 const {A}=useStore();const [name,setName]=useState('');const [cash,setCash]=useState('');
 const start=()=>{A.profile({name:name.trim(),onboarded:true});const c=parseFloat(cash);if(c>0)A.upd('wallets','w_cash',{open:c})};
-return <Modal open onClose={()=>{}} title="Welcome to xpenses" foot={<><button className="btn ghost" onClick={()=>A.load(demo())}>Try demo data</button><button className="btn primary" onClick={start}>Get started</button></>}>
+return <Modal open onClose={()=>{}} title="Welcome to xpenses" foot={<><button className="btn primary" onClick={start}>Get started</button></>}>
 <p className="muted">Your smart money tracker in Philippine Peso. Quick setup:</p>
 <Field label="What should we call you?"><input className="inp" value={name} onChange={e=>setName(e.target.value)} placeholder="Your name"/></Field>
 <Field label="Cash on hand (optional)"><input className="inp" inputMode="decimal" value={cash} onChange={e=>setCash(e.target.value.replace(/[^0-9.]/g,''))} placeholder="0.00"/></Field></Modal>}

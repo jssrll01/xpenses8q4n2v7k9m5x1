@@ -38,14 +38,3 @@ if(Array.isArray(old)&&old.length){const by={};d.categories.forEach(c=>by[c.name
 const mkc=(nm,type)=>{const k=String(nm||'Others').toLowerCase();if(by[k])return by[k];const c={id:uid(),name:nm||'Others',icon:'tag',type,color:PAL[d.categories.length%PAL.length]};d.categories.push(c);by[k]=c;return c};
 d.tx=old.map(t=>{const type=t.type==='income'?'income':'expense';const c=mkc(t.category,type);return {id:t.id||uid(),type,title:t.title||t.description||c.name,amount:Math.abs(Number(t.amount)||0),date:String(t.date||today()).slice(0,10),category:c.id,wallet:'w_cash',note:t.note||'',tags:[]}})}}catch(e){}
 return d}
-export function demo(){
-const d=defaults();const ex=d.categories.filter(c=>c.type==='expense'&&c.name!=='Savings');const by=n=>d.categories.find(c=>c.name===n).id;const now=new Date();const t=[];
-for(let i=0;i<120;i++){const day=iso(new Date(now.getFullYear(),now.getMonth(),now.getDate()-i));const n=1+Math.floor(Math.random()*3);for(let j=0;j<n;j++){const c=ex[Math.floor(Math.random()*ex.length)];t.push({id:uid(),type:'expense',title:c.name,amount:Math.round((40+Math.random()*(c.name==='Bills & Utilities'?1500:480))/5)*5,date:day,category:c.id,wallet:d.wallets[j%3].id,note:'',tags:[]})}}
-for(let m=0;m<4;m++){t.push({id:uid(),type:'income',title:'Salary',amount:28000,date:iso(new Date(now.getFullYear(),now.getMonth()-m,1)),category:by('Salary'),wallet:'w_bank',note:'',tags:[]})}
-d.tx=t.filter(x=>x.date<=today()).sort((a,b)=>b.date.localeCompare(a.date));
-d.wallets[0].open=1500;d.wallets[1].open=5000;d.profile={name:'',onboarded:true};
-d.budgets={overall:22000,cat:{[by('Food & Dining')]:5000,[by('Transport')]:2500}};
-d.goals=[{id:uid(),name:'Emergency Fund',icon:'shield',target:60000,saved:12500,deadline:addMonths(today(),10),created:today()}];
-d.bills=[{id:uid(),title:'Internet',amount:1499,due:addDays(today(),3),freq:'monthly',wallet:'w_bank',category:by('Bills & Utilities')}];
-d.debts=[{id:uid(),who:'Mark',amount:1500,dir:'owed_to_me',due:addDays(today(),5),note:'Lunch',settled:false}];
-return d}
