@@ -123,3 +123,5 @@ h1{font-size:24px}h2{font-size:20px}h3{font-size:16px;margin-bottom:10px}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px;padding:4px 8px}.side nav{display:flex;flex-direction:column;gap:2px;flex:1}.side nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--mut);font-weight:600;transition:background .2s,color .2s,transform .2s}.side nav a:hover{background:var(--soft);color:var(--pri);transform:translateX(2px)}.side nav a.on{background:var(--soft);color:var(--pri)}.sfoot{display:flex;flex-direction:column;gap:10px}
 .tabbar{display:none}.fabw{bottom:26px;right:30px}.toasts{bottom:24px}.grid.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.cols{grid-template-columns:1.35fr 1fr}.catgrid{grid-template-columns:repeat(3,1fr)}.topbar{padding:16px 24px}.content{padding:6px 24px 30px}}
 @media print{.side,.topbar,.tabbar,.fabw,.noprint,.sbar,.bg,.ph,.seg{display:none!important}.main{margin:0}body{background:#fff}.card{box-shadow:none}}
+/* xp-datefix: hero date picker readable in light mode */
+.onhero .sel,.onhero .sel .sel-v,.onhero .sel svg{color:var(--ink)!important}
